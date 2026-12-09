@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Foundrio Design &amp; Consultant</title>
+<meta name="description" content="Start a project, request a call-back or visit the Foundrio office in Dhaka.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Playfair+Display:ital,wght@1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact" data-render="contact">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+  <section class="section">
+    <div class="container split">
+      <div class="stack-lg">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+        <span class="eyebrow">Contact</span>
+        <h1>Let's talk about your plot.</h1>
+        <p class="lead">Tell us where the plot is and what you want to build. An architect will call you back within one working day.</p>
+        <div>
+          <a class="channel" href="tel:+8801000000000" data-track="call"><span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span><span>Call</span><strong>+880 1X00-000000</strong></span></a>
+          <a class="channel" href="https://wa.me/8801000000000" target="_blank" rel="noopener" data-track="whatsapp"><span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><span><span>WhatsApp</span><strong>Chat with us</strong></span></a>
+          <a class="channel" href="https://m.me/foundrio" target="_blank" rel="noopener" data-track="messenger"><span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-5.3 0-9.5 3.9-9.5 8.8 0 2.8 1.4 5.2 3.5 6.8v3.4l3.2-1.8c.9.3 1.8.4 2.8.4 5.3 0 9.5-3.9 9.5-8.8S17.3 2.5 12 2.5z"/></svg></span><span><span>Messenger</span><strong>Message our page</strong></span></a>
+          <a class="channel" href="mailto:info@foundrio-bd.com"><span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></svg></span><span><span>Email</span><strong>info@foundrio-bd.com</strong></span></a>
+          <div class="channel"><span class="channel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><span>Office hours</span><strong>Saturday – Thursday, 10:00 am – 7:00 pm</strong></span></div>
+        </div>
+        <div class="panel" style="padding:1.5rem">
+          <div class="stack-sm" style="margin-bottom:1rem"><h2 class="h4">Prefer a call?</h2><p class="small muted">Leave your number and a good time.</p></div>
+          <div data-form="callback"></div>
+        </div>
+      </div>
+      <div class="panel panel--shadow">
+        <div class="stack-sm" style="margin-bottom:1.5rem"><span class="eyebrow">Start a project</span><h2 class="h3">Send an enquiry</h2><p class="small muted">Choose a topic so it reaches the right person: new projects go to our architects, CVs to HR, everything else to the front desk.</p></div>
+        <div data-form="enquiry"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--alt section--tight">
+    <div class="container stack-lg">
+      <div class="row" style="justify-content:space-between"><div class="stack-sm"><span class="eyebrow">Visit</span><h2 class="h3">Our office</h2></div><p class="muted">House 00, Road 00, Gulshan, Dhaka 1212 <span class="demo-note">Demo address</span></p></div>
+      <div id="office-map" class="map map--sm"></div>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/art.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+</body>
+</html>
