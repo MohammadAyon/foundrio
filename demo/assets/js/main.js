@@ -103,14 +103,14 @@
             <div class="inline"><input id="nl-email" name="email" type="email" placeholder="Email for market updates" autocomplete="email" required><button class="btn btn--bronze" type="submit">Subscribe</button></div>
             <label class="check"><input type="checkbox" name="marketing" required> I agree to receive project and market updates from Foundrio. Unsubscribe anytime.</label>
           </form></div>
-        <div><h3>Services</h3><ul>${D.lines.map(l => `<li><a href="${l.page}">${l.title}</a></li>`).join('')}<li><a href="${s.farUrl}" target="_blank" rel="noopener" data-track="far_calculator">Free FAR calculator ↗</a></li><li><a href="#" data-open="landowner">Develop my land</a></li><li><a href="#" data-open="guide">Construction cost guide</a></li></ul></div>
-        <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="team.html">Team</a></li><li><a href="contact.html?topic=careers">Careers</a></li><li><a href="${s.loginUrl}" target="_blank" rel="noopener">Staff login</a></li></ul></div>
-        <div><h3>Contact</h3><ul>
+        <div><h2>Services</h2><ul>${D.lines.map(l => `<li><a href="${l.page}">${l.title}</a></li>`).join('')}<li><a href="${s.farUrl}" target="_blank" rel="noopener" data-track="far_calculator">Free FAR calculator ↗</a></li><li><a href="#" data-open="landowner">Develop my land</a></li><li><a href="#" data-open="guide">Construction cost guide</a></li></ul></div>
+        <div><h2>Company</h2><ul><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="team.html">Team</a></li><li><a href="contact.html?topic=careers">Careers</a></li><li><a href="${s.loginUrl}" target="_blank" rel="noopener">Staff login</a></li></ul></div>
+        <div><h2>Contact</h2><ul>
           <li><a href="tel:${s.phoneHref}">${esc(s.phone)}</a></li>
           <li><a href="mailto:${s.email}">${esc(s.email)}</a></li>
           <li><a href="https://wa.me/${s.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><p>${esc(s.address)}</p></li></ul>
-          <div class="socials" style="margin-top:1.25rem">${['facebook', 'linkedin', 'instagram', 'youtube'].map(n => `<a href="${s.socials[n]}" aria-label="${n}" style="border-color:#4A4A4A;color:#fff">${icon(n)}</a>`).join('')}</div></div>
+          <div class="socials" style="margin-top:1.25rem">${[['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['youtube', 'YouTube']].map(([n, label]) => `<a href="${s.socials[n]}" aria-label="Foundrio on ${label}" style="border-color:#4A4A4A;color:#fff">${icon(n)}</a>`).join('')}</div></div>
       </div>
       <div class="footer-bottom"><span>© <span data-year></span> ${esc(s.name)}. Demo build: all content is placeholder.</span>
         <span class="row" style="gap:1.5rem"><a href="privacy.html">Privacy policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="admin-leads.html">Leads dashboard (demo)</a></span></div>
@@ -238,12 +238,15 @@
   }
   function validate(form) {
     let ok = true;
+    const oldSummary = $('.form-errors', form); if (oldSummary) oldSummary.remove();
     $$('.field', form).forEach(fd => {
       fd.classList.remove('has-error'); const old = $('.field__error', fd); if (old) old.remove();
       const el = $('input,select,textarea', fd); if (!el) return;
       el.removeAttribute('aria-invalid');
       const v = el.value.trim(); let msg = '';
-      if (el.required && !v) msg = 'This field is required.';
+      const lab = form.querySelector(`label[for="${el.id}"]`);
+      const what = lab ? lab.childNodes[0].textContent.trim().toLowerCase() : 'this field';
+      if (el.required && !v) msg = el.tagName === 'SELECT' ? `Choose ${/^(enquiry|best)/.test(what) ? 'an option' : 'a ' + what}.` : `Enter your ${what}.`;
       else if (v && el.type === 'tel' && !BD_PHONE.test(v.replace(/[\s-]/g, ''))) msg = 'Enter a Bangladeshi mobile number, e.g. 01712345678.';
       else if (v && el.type === 'email' && !EMAIL.test(v)) msg = 'Enter a valid email address.';
       if (msg) {
@@ -251,7 +254,17 @@
         const e = document.createElement('p'); e.className = 'field__error'; e.id = el.id + '-err'; e.textContent = msg; fd.appendChild(e); el.setAttribute('aria-describedby', e.id);
       }
     });
-    if (!ok) { const first = $('[aria-invalid="true"]', form); first && first.focus(); }
+    if (!ok) {
+      const bad = $$('[aria-invalid="true"]', form);
+      if (bad.length > 1) {
+        // 2+ errors: focusable summary at the top, each item linked to its field; inline errors stay
+        const items = bad.map(el => { const lab = form.querySelector(`label[for="${el.id}"]`); const name = lab ? lab.childNodes[0].textContent.trim() : el.name; return `<li><a href="#${el.id}">${esc(name)}: ${esc($('#' + el.id + '-err', form).textContent)}</a></li>`; }).join('');
+        form.insertAdjacentHTML('afterbegin', `<div class="form-errors" role="alert" tabindex="-1"><h3>Please fix ${bad.length} problems</h3><ul>${items}</ul></div>`);
+        const sum = $('.form-errors', form);
+        sum.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const t = form.querySelector(a.getAttribute('href')); t && t.focus(); });
+        sum.focus();
+      } else bad[0].focus();
+    }
     return ok;
   }
   function saveLead(lead) {
@@ -358,7 +371,10 @@
     const page = document.body.dataset.page || '';
     const h = $('#site-header'); if (h) h.outerHTML = header(page);
     const f = $('#site-footer'); if (f) f.outerHTML = footer();
-    document.body.insertAdjacentHTML('beforeend', fab() + cookieBanner());
+    // Cookie banner goes first in tab order (right after the skip link) so it can't sit on top of a focused control unseen.
+    const skip = $('.skip-link');
+    if (skip) skip.insertAdjacentHTML('afterend', cookieBanner()); else document.body.insertAdjacentHTML('afterbegin', cookieBanner());
+    document.body.insertAdjacentHTML('beforeend', fab());
     $$('[data-year]').forEach(e => { e.textContent = new Date().getFullYear(); });
     // Every link to the FAR calculator reads its URL from Site Settings and opens in a new tab.
     $$('[data-far]').forEach(a => { a.href = D.settings.farUrl; a.target = '_blank'; a.rel = 'noopener'; a.dataset.track = 'far_calculator'; });

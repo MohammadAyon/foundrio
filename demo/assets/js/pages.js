@@ -117,7 +117,7 @@
       </div>
       <div class="filters__row"><p class="results-meta" id="f-meta" aria-live="polite"></p><button class="link" type="button" id="f-clear" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer">Clear filters</button></div>
     </div>
-    <div id="f-results"></div><div id="f-map" class="map" hidden></div>`;
+    <h2 class="sr-only">Project results</h2><div id="f-results"></div><div id="f-map" class="map" hidden></div>`;
 
     let map = null, timer;
     function sync() {
@@ -209,7 +209,7 @@
         <div class="stack" style="max-width:52rem"><span class="eyebrow">${p.category} · ${p.status}</span><h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p></div>
         <div class="row"><button class="btn btn--ghost" type="button" data-open="brochure" data-project="${p.slug}">${icon('download')}Brochure</button><button class="btn" type="button" data-open="enquiry" data-project="${p.slug}">Enquire about this project${arrow()}</button></div>
       </div></div></section>
-    <div class="container" style="margin-top:2.5rem"><button class="gallery-hero" type="button" data-lb="0" style="all:unset;display:block;cursor:zoom-in;aspect-ratio:16/8;overflow:hidden;width:100%">${A.facade(p, { w: 1600, h: 800, mode: p.status === 'Completed' ? 'dusk' : 'day', seed: 'hero' })}</button></div>
+    <div class="container" style="margin-top:2.5rem"><button class="gallery-hero" type="button" data-lb="0" aria-label="Open the image gallery" style="all:unset;display:block;cursor:zoom-in;aspect-ratio:16/8;overflow:hidden;width:100%">${A.facade(p, { w: 1600, h: 800, mode: p.status === 'Completed' ? 'dusk' : 'day', seed: 'hero' })}</button></div>
 
     <section class="section--tight"><div class="container stack-lg">
       <h2 class="h3">Project facts</h2>
