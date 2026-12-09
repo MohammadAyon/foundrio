@@ -56,7 +56,13 @@
 
   /* Logo mark, rebuilt as vectors from logo/logo.jpg */
   const MARK = '<svg class="brand__mark" viewBox="0 0 270 271" aria-hidden="true"><g fill="currentColor"><rect x="48" y="0" width="222" height="32"/><rect x="247" y="32" width="23" height="16"/><rect x="95" y="48" width="175" height="32"/><rect x="95" y="80" width="34" height="16"/><rect x="95" y="96" width="152" height="31"/><rect x="214" y="127" width="33" height="16"/><rect x="95" y="143" width="152" height="33"/><rect x="0" y="0" width="33" height="238"/><rect x="48" y="32" width="34" height="206"/><rect x="95" y="176" width="34" height="95"/><rect x="0" y="238" width="82" height="33"/></g></svg>';
-  const brand = () => `<a class="brand" href="index.html" aria-label="Foundrio Design &amp; Consultant, home">${MARK}<span><span class="brand__name">FOUNDRIO</span><span class="brand__tag">Design &amp; Consultant</span></span></a>`;
+  // The logo lockup stays in English in both languages (translate="no"); only its accessible name is translated.
+  const brand = () => `<a class="brand" href="index.html" aria-label="Foundrio Design &amp; Consultant, home">${MARK}<span translate="no"><span class="brand__name">FOUNDRIO</span><span class="brand__tag">Design &amp; Consultant</span></span></a>`;
+  // English / বাংলা switch (see i18n.js). Labels stay as-is in both languages.
+  const LANG = (window.FDI18N && window.FDI18N.lang) || 'en';
+  const langSwitch = () => `<div class="lang-switch" role="group" aria-label="Language / ভাষা" translate="no">
+      <button type="button" data-lang="en" lang="en" aria-pressed="${LANG === 'en'}" aria-label="English">EN</button>
+      <button type="button" data-lang="bn" lang="bn" aria-pressed="${LANG === 'bn'}" aria-label="বাংলা">বাং</button></div>`;
 
   /* Header */
   const NAV = [
@@ -80,6 +86,7 @@
     return `<header class="site-header"><div class="container nav">${brand()}
       <nav aria-label="Main"><ul class="nav__links">${links}</ul></nav>
       <div class="nav__actions">
+        ${langSwitch()}
         <a class="nav__login" href="${D.settings.loginUrl}" target="_blank" rel="noopener">${icon('login')}Login</a>
         <button class="btn btn--sm" type="button" data-open="enquiry">Start a project${arrow()}</button>
         <button class="icon-btn nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-drawer-open>${icon('menu')}</button>
@@ -88,6 +95,7 @@
         <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div class="drawer__top">${brand()}<button class="icon-btn" type="button" aria-label="Close menu" data-drawer-close>${icon('close')}</button></div>
           <nav aria-label="Mobile">${drawerLinks}<a class="sub" href="${D.settings.loginUrl}" target="_blank" rel="noopener">Login (staff)</a></nav>
+          <div class="drawer__lang">${langSwitch()}</div>
           <button class="btn btn--block" type="button" data-open="enquiry">Start a project${arrow()}</button>
           <a class="btn btn--ghost btn--block" href="tel:${D.settings.phoneHref}">${icon('phone')}Call ${esc(D.settings.phone)}</a>
         </div></div>`;
@@ -383,6 +391,7 @@
     document.addEventListener('click', e => {
       const o = e.target.closest('[data-open]');
       if (o) { e.preventDefault(); const slug = o.dataset.project; open(o.dataset.open, { project: slug ? D.projects.find(p => p.slug === slug) : null, topic: o.dataset.topic }); return; }
+      const lg = e.target.closest('[data-lang]'); if (lg) { if (lg.dataset.lang !== LANG && window.FDI18N) window.FDI18N.set(lg.dataset.lang); return; }
       const c = e.target.closest('[data-consent]'); if (c) { setConsent(c.dataset.consent); return; }
       const cs = e.target.closest('[data-cookie-settings]'); if (cs) { e.preventDefault(); $('.cookie').classList.add('is-open'); document.body.classList.add('has-cookie'); return; }
       const t = e.target.closest('[data-track]'); if (t) track('click_' + t.dataset.track);

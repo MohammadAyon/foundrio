@@ -29,6 +29,12 @@ Then open http://127.0.0.1:8765.
 ## What the demo includes, mapped to the plan
 
 - **Brand:** bronze `#B88B6D`, accent `#AF7B5B`, ink, slate and white. Headings use Century Gothic, falling back to Didact Gothic. Body text is Work Sans, and the eyebrow labels are Playfair Display italic.
+- **English / বাংলা** (`assets/js/i18n.js`):
+  - Where the switch is: header (EN | বাং) on tablet and desktop; in the menu on phones. Adding `?lang=bn` or `?lang=en` to a link also sets the language.
+  - What's translated: all page copy, project content, forms, errors, toasts and accessibility labels, including content rendered by scripts.
+  - Bengali text uses the Hind Siliguri font and Bengali numerals. The logo stays in English.
+  - To fix a translation, edit the dictionary in `i18n.js`.
+  - The production build will use Sanity's field-level translations with `/bn/` URLs instead.
 - **FAR calculator** (https://far-calculator-eta.vercel.app/):
   - Where it's linked: the main nav, the mobile menu, a "How much can you build on your plot?" section on the home page, the Feasibility & FAR service on the Design page, the About timeline and the footer.
   - Every link opens in a new tab.

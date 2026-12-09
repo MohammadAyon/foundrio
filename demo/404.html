@@ -35,6 +35,17 @@
   </div>
 </main>
 <script>
+  // Bengali, if the visitor chose it on the site (this page is standalone, so it has its own small dictionary).
+  (function () {
+    var l; try { l = localStorage.getItem('fd_lang'); } catch (e) {}
+    if (l !== 'bn') return;
+    document.documentElement.lang = 'bn';
+    document.title = 'পেজটি পাওয়া যায়নি — ফাউন্ড্রিও';
+    var map = { '.code': 'ত্রুটি ৪০৪', 'h1': 'পেজটি খুঁজে পাওয়া যায়নি।', 'p': 'লিংকটি পুরোনো বা ভুল হতে পারে। হোম পেজে যান বা আমাদের প্রকল্পগুলো দেখুন।', 'a.btn:not(.ghost)': 'হোম পেজে যান', 'a.btn.ghost': 'প্রকল্পগুলো দেখুন' };
+    Object.keys(map).forEach(function (sel) { var el = document.querySelector(sel); if (el) el.textContent = map[sel]; });
+    document.body.style.fontFamily = '"Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif';
+    document.querySelector('h1').style.fontFamily = 'inherit';
+  })();
   // Project sites live under /<repo>/ on *.github.io; user sites and custom domains live at /.
   (function () {
     if (location.protocol === 'file:') return;

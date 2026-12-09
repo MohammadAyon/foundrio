@@ -614,3 +614,39 @@ ol { margin: 0; padding: 0; }                               /* browser default 4
   .resource { padding: 1.25rem; }
 }
 @media (max-width: 620px) { .progress-card .row { align-items: flex-start !important; } }
+
+/* ===== English / বাংলা ===== */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; flex: none; }
+.lang-switch button { min-width: 44px; min-height: 36px; padding: 0 .65rem; border: 0; border-radius: 999px; background: transparent; color: var(--slate); font: 500 .8125rem/1 var(--font-body); cursor: pointer; transition: background .2s, color .2s; }
+.lang-switch button[lang="bn"] { font-family: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif; font-size: .9rem; }
+.lang-switch button:hover:not([aria-pressed="true"]) { background: var(--mist); color: var(--ink); }
+.lang-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; cursor: default; }
+.drawer__lang { display: flex; align-items: center; gap: .75rem; }
+.drawer__lang .lang-switch button { min-height: 44px; }
+@media (max-width: 620px) { .nav__actions { gap: .5rem; } .nav__actions .lang-switch button { min-width: 40px; padding: 0 .5rem; } }
+
+/* Hide until translated (failsafe timeout in the head script) */
+.i18n-pending body { opacity: 0; }
+
+/* Bengali typography: Hind Siliguri for all running text; brand lockup stays in its own typeface */
+:root.lang-bn {
+  --font-head: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif;
+  --font-body: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", system-ui, sans-serif;
+  --font-accent: "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif;
+}
+.lang-bn body { line-height: 1.8; }
+.lang-bn h1, .lang-bn h2, .lang-bn h3, .lang-bn .h1, .lang-bn .h2, .lang-bn .h3, .lang-bn .display { font-weight: 500; line-height: 1.32; letter-spacing: 0; }
+.lang-bn .display { font-size: clamp(2.2rem, 1.2rem + 3.8vw, 4.5rem); }
+.lang-bn .build__copy .display { max-width: 12em; }
+.lang-bn .eyebrow { font-style: normal; font-weight: 500; font-size: 1.05rem; }
+.lang-bn .lead { line-height: 1.75; }
+/* Letter-spacing and capitals are Latin conventions; Bengali reads better without them */
+.lang-bn .label, .lang-bn .card__meta .cat, .lang-bn .facts dt, .lang-bn .channel > span:not(.channel__icon) > span,
+.lang-bn .footer-top h2, .lang-bn .far-preview__inputs dt, .lang-bn table.data th, .lang-bn .scroll-hint, .lang-bn .card__badge { letter-spacing: 0; text-transform: none; }
+.lang-bn .label, .lang-bn .facts dt, .lang-bn .card__meta .cat, .lang-bn .far-preview__inputs dt { font-size: .8125rem; }
+.lang-bn .brand__name { font-family: "Century Gothic", "Didact Gothic", "Questrial", sans-serif; }
+.lang-bn .brand__tag { font-family: "Work Sans", system-ui, sans-serif; }
+.lang-bn .btn { letter-spacing: 0; }
+.drawer__panel { overflow-x: hidden; }
+.drawer .btn { white-space: normal; text-align: center; }
+@media (max-width: 480px) { .nav__actions .lang-switch { display: none; } }   /* phones: switch lives in the menu */
