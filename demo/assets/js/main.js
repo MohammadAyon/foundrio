@@ -113,7 +113,7 @@
           <div class="socials" style="margin-top:1.25rem">${[['facebook', 'Facebook'], ['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['youtube', 'YouTube']].map(([n, label]) => `<a href="${s.socials[n]}" aria-label="Foundrio on ${label}" style="border-color:#4A4A4A;color:#fff">${icon(n)}</a>`).join('')}</div></div>
       </div>
       <div class="footer-bottom"><span>© <span data-year></span> ${esc(s.name)}. Demo build: all content is placeholder.</span>
-        <span class="row" style="gap:1.5rem"><a href="privacy.html">Privacy policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="admin-leads.html">Leads dashboard (demo)</a></span></div>
+        <span class="footer-links"><a href="privacy.html">Privacy policy</a><a href="#" data-cookie-settings>Cookie settings</a><a href="admin-leads.html">Leads dashboard (demo)</a></span></div>
     </div></footer>`;
   }
 

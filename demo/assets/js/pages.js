@@ -274,7 +274,7 @@
     root.innerHTML = `
       <section class="section"><div class="container stack-lg">
         <div class="section-head" style="margin-bottom:0"><div class="stack"><span class="eyebrow">Leadership</span><h2>The people accountable for your project</h2></div></div>
-        <div class="grid grid-3">${leaders.map(t => `<article class="person" id="${t.slug}" data-reveal><div class="leader" style="grid-template-columns:1fr"><div class="avatar" role="img" aria-label="${esc(t.name)} (photo to come)">${initials(t.name)}</div>
+        <div class="grid grid-3">${leaders.map(t => `<article class="person" id="${t.slug}" data-reveal><div class="leader leader--stack"><div class="avatar" role="img" aria-label="${esc(t.name)} (photo to come)">${initials(t.name)}</div>
           <div class="stack"><div class="stack-sm"><h3 class="h3">${esc(t.name)}</h3><p style="color:var(--ink);font-weight:500">${esc(t.role)}</p><p>${esc(t.quals)}</p></div><p class="muted" style="font-size:.9375rem">${esc(t.bio)}</p>
           <div class="socials"><a href="${t.linkedin}" aria-label="${esc(t.name)} on LinkedIn">${icon('linkedin')}</a><a href="contact.html" aria-label="Email ${esc(t.name)}">${icon('mail')}</a></div></div></div></article>`).join('')}</div>
       </div></section>

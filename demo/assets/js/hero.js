@@ -87,6 +87,9 @@
   art.insertAdjacentHTML('afterbegin', s);
 
   const svg = art.querySelector('svg');
+  // Phones: fill the available height (crop the sides) instead of letterboxing, so there's no empty band above the drawing.
+  const fit = () => svg.setAttribute('preserveAspectRatio', window.matchMedia('(max-width: 900px)').matches ? 'xMidYMax slice' : 'xMidYMax meet');
+  fit(); window.addEventListener('resize', fit);
   const q = c => Array.from(svg.querySelectorAll(c));
   const one = c => svg.querySelector(c);
   const bp = q('.bp').map(el => { const L = el.getTotalLength ? el.getTotalLength() : 600; el.style.strokeDasharray = el.getAttribute('stroke-dasharray') ? el.getAttribute('stroke-dasharray') : L; el.dataset.len = L; if (!el.getAttribute('stroke-dasharray')) el.style.strokeDashoffset = L; return el; });

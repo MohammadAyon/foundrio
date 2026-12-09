@@ -557,3 +557,60 @@ a, button, [role="button"], summary, label { touch-action: manipulation; }
 #svc-list:empty { min-height: 900px; }
 @media (max-width: 900px) { #projects-app:empty { min-height: 4800px; } }
 .crumbs { align-items: center; }
+
+/* ===== Mobile alignment pass ===== */
+ol { margin: 0; padding: 0; }                               /* browser default 40px indent misaligned stages/timelines */
+.leader--stack { grid-template-columns: 1fr; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.facts dd a { margin-block: -.7rem; }                       /* keep the bigger tap area without pushing the text down */
+.glance { gap: 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.glance > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+@media (max-width: 620px) {
+  /* One column of full-width actions, all the same width */
+  main .row > .btn, .form__foot .btn, .section-head > .btn, .panel .row > .btn { flex: 1 1 100%; width: 100%; }
+  .build__copy .row > .btn { flex: 1 1 0; width: auto; }   /* hero keeps its two buttons side by side */
+  .form__foot { gap: .75rem; }
+  .section-head { gap: 1rem; }
+  .section-head > .link { align-self: flex-start; }
+
+  /* Projects filters: one tidy two-column grid */
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .filters__row, .filters__controls { display: contents; }
+  .filters .chips, .filters .search, .filters .seg { grid-column: 1 / -1; }
+  .filters .search input, .filters .select, .filters .select select { width: 100%; }
+  .filters .seg { display: flex; }
+  .filters .seg button { flex: 1; justify-content: center; }
+  #f-meta { align-self: center; }
+  #f-clear { justify-self: end; align-self: center; }
+
+  /* Project detail */
+  .progress-card .row { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .progress-card .row .stack-sm { text-align: left !important; }
+  .facts > div { padding-right: .75rem; }
+  .timeline li { grid-template-columns: 76px 1fr; gap: .75rem; }
+
+  /* People: compact cards instead of full-width portraits */
+  #team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  #team-grid .person h3 { font-size: 1.05rem; }
+  .leader--stack { grid-template-columns: 104px minmax(0, 1fr); gap: 1rem; }
+  .leader--stack .avatar { font-size: 1.75rem; }
+  #leaders { gap: 1rem; }
+  #leaders .person { flex-direction: row; align-items: center; gap: 1rem; }
+  #leaders .avatar { width: 88px; flex: none; font-size: 1.5rem; }
+
+  /* Watermark logo sits low and faint so it never runs behind text */
+  .band__mark { top: auto; bottom: -12%; right: -18%; transform: none; width: 70vw; opacity: .07; }
+
+  /* Footer */
+  .footer-top { grid-template-columns: minmax(0, 1fr); }
+  .footer-bottom { flex-direction: column; gap: .5rem; }
+  .newsletter .inline .btn { padding-inline: 1rem; }
+
+  /* Cards and panels: consistent inner spacing */
+  .panel { padding: 1.5rem 1.25rem; }
+  .line-card { padding: 1.5rem; }
+  .quote { padding: 1.5rem; }
+  .resource { padding: 1.25rem; }
+}
+@media (max-width: 620px) { .progress-card .row { align-items: flex-start !important; } }
