@@ -1,7 +1,8 @@
 /* Loading screen: a fine-line architectural elevation drawn from the ground up
    (ground → foundation → structure → complete), about 2 s.
    Loaded as the FIRST element inside <body>, so it covers the page before any content paints.
-   - Shown once per browser session (sessionStorage "fdr_pl"); add ?loader=1 to any URL to see it again.
+   - Home page: shown on every load and reload. Other pages: only when the visit starts there
+     (sessionStorage "fdr_pl"); add ?loader=1 to any URL to force it.
    - Skipped for prefers-reduced-motion and Save-Data.
    - Lifts when the drawing has finished AND the page has loaded (at most 3.2 s); a click, tap or Esc skips it.
    - Removes itself from the DOM afterwards, so it can never block clicks. */
@@ -9,11 +10,13 @@
   'use strict';
   var d = document, root = d.documentElement;
   var force = /[?&]loader=1\b/.test(location.search);
+  var home = d.body.getAttribute('data-page') === 'home';
   var seen = false;
   try { seen = sessionStorage.getItem('fdr_pl') === '1'; } catch (e) { /* storage blocked: show it */ }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (!force && (seen || reduce || saveData)) return;
+  if (!force && (reduce || saveData)) return;      // respect the visitor's motion / data settings, even on the home page
+  if (!force && !home && seen) return;             // other pages: only when the visit starts there
   try { sessionStorage.setItem('fdr_pl', '1'); } catch (e) { /* ignore */ }
 
   var SPEED = 1.4;   // stretches the whole drawing: every delay below is multiplied by this (1.4 → about 2 s)
