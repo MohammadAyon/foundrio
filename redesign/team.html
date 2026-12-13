@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team — Foundrio</title>
+<meta name="description" content="The architects, engineers and site staff of Foundrio Design & Consultant, Dhaka.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="team">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main" class="page-top">
+  <div class="wrap idx__hd">
+    <h1 class="idx__title rv">Team</h1>
+    <p class="team__lead rv" style="--d:.06s">Architects, engineers and site staff in one office, with one person as your contact from the first plot check to handover.</p>
+  </div>
+
+  <div class="wrap">
+    <div data-team-note></div>
+
+    <!-- Leadership: portrait, name, role, qualifications, short bio -->
+    <section class="team-sec" aria-labelledby="lead-h">
+      <h2 class="label" id="lead-h">Leadership</h2>
+      <div class="leaders" data-leaders></div>
+    </section>
+
+    <!-- Everyone else, filtered by department -->
+    <section class="team-sec" aria-labelledby="people-h">
+      <div class="team-sec__hd">
+        <h2 class="label" id="people-h">The people on your project</h2>
+        <div class="chips" role="group" aria-label="Filter by department" data-depts></div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-team-status></p>
+      <div class="people" data-people></div>
+    </section>
+  </div>
+
+  <!-- Careers band (action/primary-hover, the CTA band colour in the UI file) -->
+  <section class="cta-band" id="careers" aria-labelledby="careers-h">
+    <div class="wrap cta-band__in">
+      <div>
+        <span class="label rv">Careers</span>
+        <h2 class="rv" id="careers-h" style="--d:.06s">Want to work with us?</h2>
+        <p class="rv" style="--d:.1s">We hire architects, engineers and site staff who care about getting the details right.</p>
+      </div>
+      <a class="btn btn--light rv" style="--d:.14s" data-cv href="#">Send your CV <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/team.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, S = window.SITE, T = window.TEAM || [];
+  var DEPTS = ['Architecture', 'Engineering', 'Site', 'Admin'];
+  var initials = function (n) { return n.split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); };
+  var portrait = function (t) {
+    return '<div class="person__img">' + (t.photo
+      ? '<img src="' + F.esc(t.photo) + '" alt="' + F.esc(t.name) + '" loading="lazy" decoding="async">'
+      : '<span class="person__ini" aria-hidden="true">' + F.esc(initials(t.name)) + '</span>') + '</div>';
+  };
+
+  if (window.TEAM_IS_PLACEHOLDER) {
+    document.querySelector('[data-team-note]').innerHTML = '<p class="todo-note">Prototype: these names and roles are the demo\'s placeholders. Replace them in <code>assets/js/team.js</code>; portraits replace the initials.</p>';
+  }
+  document.querySelector('[data-cv]').href = 'mailto:' + S.email + '?subject=' + encodeURIComponent('CV: ');
+
+  // leadership
+  document.querySelector('[data-leaders]').innerHTML = T.filter(function (t) { return t.dept === 'Leadership'; }).map(function (t, i) {
+    var links = [];
+    if (t.linkedin && t.linkedin !== '#') links.push('<a href="' + F.esc(t.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>');
+    if (t.email) links.push('<a href="mailto:' + S.email + '?subject=' + encodeURIComponent('For ' + t.name) + '">Email</a>');
+    return '<article class="person person--lead rv" id="' + t.slug + '" style="--d:' + (i * 0.08) + 's">' + portrait(t) +
+      '<h3 class="person__name">' + F.esc(t.name) + '</h3><p class="person__role">' + F.esc(t.role) + '</p>' +
+      (t.quals ? '<p class="person__quals">' + F.esc(t.quals) + '</p>' : '') +
+      (t.bio ? '<p class="person__bio">' + F.esc(t.bio) + '</p>' : '') +
+      (links.length ? '<p class="person__links">' + links.join('') + '</p>' : '') + '</article>';
+  }).join('');
+
+  // departments
+  var others = T.filter(function (t) { return t.dept !== 'Leadership'; });
+  var deptEl = document.querySelector('[data-depts]'), peopleEl = document.querySelector('[data-people]'), statusEl = document.querySelector('[data-team-status]');
+  var q = new URLSearchParams(location.search).get('dept');
+  var cur = DEPTS.indexOf(q) > -1 ? q : '';
+  deptEl.innerHTML = '<button class="chip" type="button" data-d="">All <small>' + others.length + '</small></button>' +
+    DEPTS.map(function (d) { return '<button class="chip" type="button" data-d="' + d + '">' + d + ' <small>' + others.filter(function (t) { return t.dept === d; }).length + '</small></button>'; }).join('');
+  function render() {
+    var list = others.filter(function (t) { return !cur || t.dept === cur; });
+    deptEl.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-d') === cur)); });
+    peopleEl.innerHTML = list.map(function (t, i) {
+      return '<article class="person rv" id="' + t.slug + '" style="--d:' + ((i % 4) * 0.05) + 's">' + portrait(t) +
+        '<h3 class="person__name">' + F.esc(t.name) + '</h3><p class="person__role">' + F.esc(t.role) + '</p></article>';
+    }).join('');
+    statusEl.textContent = list.length + ' people shown';
+    var u = new URLSearchParams(location.search); if (cur) u.set('dept', cur); else u.delete('dept');
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash);
+    F.reveal(peopleEl);
+  }
+  deptEl.addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) { cur = b.getAttribute('data-d'); render(); } });
+  render();
+  F.reveal();
+
+  // team.html#slug (links from project credits): show and mark that person
+  if (location.hash) {
+    var el = document.getElementById(location.hash.slice(1));
+    if (el) { el.classList.add('is-in', 'is-target'); setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 60); }
+  }
+})();
+</script>
+</body>
+</html>

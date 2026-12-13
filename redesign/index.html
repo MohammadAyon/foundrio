@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundrio — Architecture & Design, Dhaka</title>
+<meta name="description" content="Foundrio Design & Consultant: architecture, engineering and development projects across Dhaka and Bangladesh.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="preload" as="image" href="assets/img/p/matuail-residence-06.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="home">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main">
+  <h1 class="sr-only">Foundrio Design &amp; Consultant — architecture and design studio in Dhaka</h1>
+
+  <!-- 1. Full-bleed project slideshow. No headline: the work speaks. -->
+  <section class="hero" data-hero aria-roledescription="slideshow" aria-label="Featured projects">
+    <div data-slides></div>
+    <div class="hero__bar">
+      <a class="hero__cap" data-cap data-vt href="#">
+        <span class="label">Featured project</span>
+        <span class="hero__name"><span data-cap-name></span><span class="arrow" aria-hidden="true">→</span></span>
+        <span class="hero__loc" data-cap-loc></span>
+      </a>
+      <div class="hero__side">
+        <a class="hero__plot" data-plot-link href="#" target="_blank" rel="noopener"><span>Have a plot?</span> <b>See what you can build</b> <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens the FAR calculator in a new tab)</span></a>
+        <div class="hero__dots" data-dots role="group" aria-label="Choose slide"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Selected work: editorial grid, image + name + place only. -->
+  <section class="sec" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2 class="sec__title rv" id="work-h">Selected work</h2>
+        <a class="link rv" href="projects.html">All projects <span data-total></span> <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="work" data-work></div>
+    </div>
+  </section>
+
+  <!-- 3. Browse by type: three big image tiles. -->
+  <section class="sec" aria-labelledby="types-h">
+    <div class="wrap">
+      <div class="sec__hd"><h2 class="sec__title rv" id="types-h">Browse by type</h2></div>
+      <div class="types" data-types></div>
+    </div>
+  </section>
+
+  <!-- 4. Numbers: counted from the project data, plus verified extras from SITE.stats. -->
+  <section class="nums" aria-label="Foundrio in numbers">
+    <div class="wrap nums__in" data-nums></div>
+  </section>
+
+  <!-- 5. Client reviews: real quotes only (SITE.reviews in site.js). -->
+  <section class="sec" id="clients" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="sec__hd">
+        <h2 class="sec__title rv" id="rev-h">What clients say</h2>
+        <span class="rev__rating rv" data-rating hidden></span>
+      </div>
+      <div data-rev-note></div>
+      <div class="rev" data-rev></div>
+    </div>
+  </section>
+
+  <!-- 6. What we do: three photo tiles, three points each. -->
+  <section class="sec" id="studio" aria-labelledby="studio-h">
+    <div class="wrap">
+      <h2 class="label rv" id="studio-h">What we do</h2>
+      <p class="studio__txt rv" style="--d:.06s">Foundrio designs homes, workplaces and places to gather across Bangladesh — <em>from a 3-katha plot to a 60-katha campus</em>, starting with what the land can hold.</p>
+      <div class="svc" data-svc></div>
+    </div>
+  </section>
+
+  <!-- 7. FAR calculator: real sample result, prefilled link, free architect check. -->
+  <section class="far" aria-labelledby="far-h">
+    <div class="far__in">
+      <div class="far__txt">
+        <span class="label rv">Free tool · RAJUK rules</span>
+        <h2 class="far__title rv" id="far-h" style="--d:.06s">What can your plot hold?</h2>
+        <p class="rv" style="--d:.1s">Our FAR calculator applies the rules RAJUK approves buildings by, DAP 2022–2035 and the Building Rules 2025, to your plot in about a minute.</p>
+        <ul class="far__pts rv" style="--d:.14s">
+          <li>Floor area, ground coverage and storeys</li>
+          <li>Plot size in katha, decimal or sq ft</li>
+          <li>An architect checks your result, free</li>
+        </ul>
+        <div class="far__acts rv" style="--d:.18s">
+          <a class="btn btn--light" data-far-link href="#" target="_blank" rel="noopener">Check your plot <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <button class="btn btn--ghost-light" type="button" data-enq="far">Ask an architect</button>
+        </div>
+        <p class="far__fine rv" style="--d:.2s">An independent tool by Foundrio, not an official RAJUK service.</p>
+      </div>
+      <div class="far__img" data-far-img></div>
+    </div>
+  </section>
+
+  <!-- 8. Landowners: joint-venture development. -->
+  <section class="land" aria-labelledby="land-h">
+    <div class="land__bg" data-land-img></div>
+    <div class="wrap">
+      <div class="land__txt">
+        <span class="label rv">Landowners</span>
+        <h2 class="rv" id="land-h" style="--d:.06s">Own land? Build on it with us.</h2>
+        <p class="rv" style="--d:.1s">We look at your land for joint-venture development: what it can hold, your share of the finished flats and the timeline, before you sign anything.</p>
+        <div class="land__acts rv" style="--d:.14s">
+          <button class="btn btn--light" type="button" data-enq="land">Develop my land <span class="arrow" aria-hidden="true">→</span></button>
+          <a class="btn btn--ghost-light" data-land-far href="#" target="_blank" rel="noopener">What can it hold? <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, ALL = window.PROJECTS;
+  var by = {}; ALL.forEach(function (p) { by[p.slug] = p; });
+  var pick = function (slug, file) { var p = by[slug]; return file ? p.images.filter(function (i) { return i[0] === file; })[0] || p.images[0] : p.images[0]; };
+
+  // ---- 1. hero slideshow ----
+  var SLIDES = [
+    ['matuail-residence', 'matuail-residence-06'],
+    ['nijhum-polli-resort', 'nijhum-polli-resort-04'],
+    ['green-trade-center', 'green-trade-center-03'],
+    ['khanika', 'khanika-01'],
+    ['football-field', 'football-field-04']
+  ];
+  var DUR = 6000;
+  var slidesEl = document.querySelector('[data-slides]'), dotsEl = document.querySelector('[data-dots]');
+  var cap = document.querySelector('[data-cap]');
+  slidesEl.innerHTML = SLIDES.map(function (s, i) {
+    var p = by[s[0]];
+    return '<figure class="hero__slide' + (i ? '' : ' is-on') + '" aria-hidden="' + (i ? 'true' : 'false') + '">' +
+      F.img(pick(s[0], s[1]), { alt: F.alt(p), eager: !i }).replace(i ? ' loading="lazy"' : '', '') + '</figure>';
+  }).join('');
+  dotsEl.innerHTML = SLIDES.map(function (s, i) {
+    return '<button class="hero__dot" type="button" aria-label="Show ' + F.esc(by[s[0]].name) + '"><i></i></button>';
+  }).join('');
+  dotsEl.style.setProperty('--dur', DUR + 'ms');
+  var slides = slidesEl.children, dots = dotsEl.children, at = -1, timer = null;
+  function setCap(p) {
+    cap.href = F.url(p);
+    cap.querySelector('[data-cap-name]').textContent = p.name;
+    cap.querySelector('[data-cap-loc]').textContent = [p.location, p.storeys && p.storeys !== 'Duplex' ? p.storeys + ' storeys' : p.storeys].filter(Boolean).join(' · ');
+  }
+  function go(n) {
+    if (n === at) return;
+    var p = by[SLIDES[n][0]];
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('is-on', i === n);
+      slides[i].setAttribute('aria-hidden', String(i !== n));
+      dots[i].classList.remove('is-on');
+      dots[i].classList.toggle('is-done', i < n);
+      dots[i].setAttribute('aria-current', String(i === n));
+    }
+    void dots[n].offsetWidth; dots[n].classList.add('is-on');
+    if (at < 0) setCap(p);
+    else { cap.classList.add('is-fading'); setTimeout(function () { setCap(p); cap.classList.remove('is-fading'); }, 500); }
+    at = n;
+    clearTimeout(timer);
+    if (!F.reduce) timer = setTimeout(function () { go((at + 1) % SLIDES.length); }, DUR);
+  }
+  Array.prototype.forEach.call(dots, function (d, i) { d.addEventListener('click', function () { go(i); }); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { clearTimeout(timer); document.querySelector('[data-hero]').classList.add('paused'); }
+    else { document.querySelector('[data-hero]').classList.remove('paused'); var n = at; at = -2; go(n); }
+  });
+  go(0);
+
+  // ---- 2. selected work (slot = span class + ratio class) ----
+  var WORK = [
+    ['matuail-residence', 'w-8 r-land', '(max-width: 860px) 100vw, 66vw'],
+    ['khanika', 'w-4 r-port drop', '(max-width: 860px) 100vw, 33vw', 'portrait'],
+    ['green-trade-center', 'w-4 r-four', '(max-width: 860px) 100vw, 33vw'],
+    ['nijhum-polli-resort', 'w-4 r-four', '(max-width: 860px) 100vw, 33vw'],
+    ['football-field', 'w-4 r-four', '(max-width: 860px) 100vw, 33vw'],
+    ['thakurgaon-residence', 'w-5 r-port', '(max-width: 860px) 100vw, 42vw', 'portrait'],
+    ['sultanas-dream', 'w-7 r-four drop', '(max-width: 860px) 100vw, 58vw'],
+    ['wasa-director-quarter', 'w-12 r-wide', '100vw']
+  ];
+  document.querySelector('[data-work]').innerHTML = WORK.map(function (w, i) {
+    var p = by[w[0]];
+    var im = w[3] === 'portrait' ? (p.images.filter(function (x) { return x[2] > x[1]; })[0] || p.images[0]) : p.images[0];
+    return '<a class="card ' + w[1] + '" href="' + F.url(p) + '" data-vt>' +
+      '<div class="card__media rv-img">' + F.img(im, { alt: F.alt(p), sizes: w[2], cls: 'zoom' }) + '</div>' +
+      '<div class="card__cap rv"><span class="card__name"><span>' + F.esc(p.name) + '</span></span><span class="card__loc">' + F.esc(p.location || '') + '</span></div></a>';
+  }).join('');
+  document.querySelector('[data-total]').textContent = '(' + ALL.length + ')';
+
+  // ---- 3. types ----
+  var count = function (cats) { return ALL.filter(function (p) { return cats.indexOf(p.cat) > -1; }).length; };
+  var TYPES = [
+    ['Residential', ['residential'], 'dream-residence', 'dream-residence-04'],
+    ['Commercial', ['commercial'], 'nijhum-polli-resort', 'nijhum-polli-resort-07'],
+    ['Mixed-use & landscape', ['mixed-use', 'landscape'], 'wasa-director-quarter', 'wasa-director-quarter-02']
+  ];
+  document.querySelector('[data-types]').innerHTML = TYPES.map(function (t, i) {
+    return '<a class="type rv" style="--d:' + (i * 0.08) + 's" href="projects.html?type=' + t[1].join(',') + '">' +
+      F.img(pick(t[2], t[3]), { alt: '', sizes: '(max-width: 860px) 100vw, 33vw' }) +
+      '<span class="type__txt"><span class="type__name">' + t[0] + '</span><span class="type__n">' + count(t[1]) + '</span></span></a>';
+  }).join('');
+
+  var S = window.SITE;
+
+  // ---- hero: way in for plot owners ----
+  document.querySelector('[data-plot-link]').href = F.farLink({ from: 'home-hero' });
+
+  // ---- 4. numbers (derived from the data; SITE.stats adds verified ones) ----
+  var districts = {}, sizes = [], tallest = 0;
+  ALL.forEach(function (p) {
+    if (p.location) districts[p.location.split(',').pop().trim()] = 1;
+    var k = F.katha(p.site); if (k) sizes.push(k);
+    var m = /G\+0*(\d+)/.exec(p.storeys || ''); if (m) tallest = Math.max(tallest, +m[1] + 1);
+  });
+  var NUMS = (S.stats || []).concat([
+    { value: ALL.length, label: 'Projects in the portfolio' },
+    { value: Object.keys(districts).length, label: 'Districts' },
+    { value: Math.min.apply(null, sizes) + '–' + Math.max.apply(null, sizes), label: 'Katha, smallest to largest plot' },
+    { value: tallest, label: 'Storeys, tallest building' }
+  ]);
+  document.querySelector('[data-nums]').innerHTML = NUMS.map(function (n, i) {
+    return '<div class="num rv" style="--d:' + (i * 0.06) + 's"><b>' + F.esc(n.value) + '</b><span>' + F.esc(n.label) + '</span></div>';
+  }).join('');
+
+  // ---- 5. reviews ----
+  var revs = S.reviews || [], todo = !revs.length;
+  if (todo) {
+    document.querySelector('[data-rev-note]').innerHTML = '<p class="todo-note">Prototype: these three cards are placeholders. Add real, approved quotes in <code>site.js</code> → <code>SITE.reviews</code> and they replace them.</p>';
+    revs = [
+      { project: 'matuail-residence', quote: 'A real client quote goes here: one or two lines, in their words, with their permission.', name: 'Client name', role: 'Landowner, area' },
+      { project: 'akhlima-house', quote: 'Short and specific works best: what was hard, and what Foundrio did about it.', name: 'Client name', role: 'Home owner, area' },
+      { project: 'dr-mostafa-kamal', quote: 'A short video of the client at their finished building can replace this card.', name: 'Client name', role: 'Client, area' }
+    ];
+  }
+  document.querySelector('[data-rev]').innerHTML = revs.map(function (r, i) {
+    var p = by[r.project];
+    var media = p ? '<a class="rev__img rv-img" href="' + (r.video ? F.esc(r.video) : F.url(p)) + '"' + (r.video ? ' target="_blank" rel="noopener"' : ' data-vt') + '>' +
+      F.img(p.images[0], { alt: F.alt(p), sizes: '(max-width: 860px) 100vw, 33vw' }) + (r.video ? '<span class="rev__play">▶ Watch</span>' : '') + '</a>' : '';
+    return '<figure class="rev__card' + (todo ? ' rev__card--todo' : '') + '">' + media +
+      '<blockquote class="rev__q rv" style="--d:' + (i * 0.08) + 's">' + F.esc(r.quote) + '</blockquote>' +
+      '<figcaption class="rev__by rv" style="--d:' + (i * 0.08) + 's"><b>' + F.esc(r.name) + '</b> · ' + F.esc(r.role) + (p ? ' · <a href="' + F.url(p) + '">' + F.esc(p.name) + '</a>' : '') + '</figcaption></figure>';
+  }).join('');
+  if (S.rating) {
+    var rt = document.querySelector('[data-rating]');
+    rt.innerHTML = '<a href="' + F.esc(S.rating.url) + '" target="_blank" rel="noopener"><b>' + F.esc(S.rating.score) + '</b>on ' + F.esc(S.rating.source) + ' · ' + F.esc(S.rating.count) + ' reviews</a>';
+    rt.hidden = false;
+  }
+
+  // ---- 6. what we do ----
+  var SVC = [
+    ['Design', 'design', 'khanika', 'khanika-05', ['Architecture and interiors', 'Concept to construction drawings', 'Landscape and façades']],
+    ['Engineering', 'design', 'nijhum-polli-resort', 'nijhum-polli-resort-08', ['Structural design', 'MEP: electrical, plumbing, fire', 'Soil testing']],
+    ['Developments', 'land', 'agargaon-taltola', 'agargaon-taltola-02', ['Plot feasibility and FAR', 'RAJUK approval files', 'Site supervision']]
+  ];
+  document.querySelector('[data-svc]').innerHTML = SVC.map(function (v, i) {
+    return '<div class="svc__item rv" style="--d:' + (i * 0.08) + 's"><div class="svc__img">' + F.img(pick(v[2], v[3]), { alt: '', sizes: '(max-width: 860px) 100vw, 33vw' }) + '</div>' +
+      '<h3>' + v[0] + '</h3><ul>' + v[4].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<a class="link" href="services.html#' + v[0].toLowerCase() + '">' + v[0] + ' services <span class="arrow" aria-hidden="true">→</span></a></div>';
+  }).join('');
+
+  // ---- 7. FAR sample, worked out with the calculator's own engine (bundled Building Rules 2025 ruleset, 2026-12-13):
+  //      Block-52 Aftabnagar / Banasree, 5 katha (3,600 sq ft), 30 ft road, flats (A3) -> FAR 3.7, 13,320 sq ft, 8 storeys, 7 flats.
+  //      Re-run it if the ruleset changes.
+  var sample = F.farLink({ block: 'Block-52', area: 5, unit: 'katha', road: 30, use: 'A3', from: 'home-sample' });
+  document.querySelector('[data-far-link]').href = F.farLink({ from: 'home-far' });
+  document.querySelector('[data-far-img]').innerHTML = F.img(pick('sultanas-dream', 'sultanas-dream-03'), { alt: '', sizes: '(max-width: 860px) 100vw, 50vw' }) +
+    '<a class="far__card rv" href="' + sample + '" target="_blank" rel="noopener">' +
+      '<div class="far__card-hd"><span class="label">Example result</span><em>Aftabnagar / Banasree</em></div>' +
+      '<dl><div><dt>Plot</dt><dd>5 katha</dd></div><div><dt>Road</dt><dd>30 ft</dd></div><div><dt>Use</dt><dd>Flats</dd></div><div><dt>DAP block</dt><dd>52</dd></div></dl>' +
+      '<div class="far__res"><div><span>FAR</span><strong>3.7</strong></div><div><span>Floor area</span><strong>13,320</strong></div></div>' +
+      '<p>sq ft buildable · about 8 storeys, 7 flats</p>' +
+      '<span class="link">Try this plot <span class="arrow arrow--ne" aria-hidden="true">↗</span></span><span class="sr-only"> (opens the FAR calculator in a new tab)</span></a>';
+
+  // ---- 8. landowners ----
+  document.querySelector('[data-land-img]').innerHTML = F.img(pick('akhlima-house', 'akhlima-house-02'), { alt: '', sizes: '100vw' });
+  document.querySelector('[data-land-far]').href = F.farLink({ from: 'home-land' });
+
+  F.reveal();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Foundrio</title>
+<meta name="description" content="Residential, commercial, mixed-use and landscape projects by Foundrio Design & Consultant.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="projects">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main" class="page-top">
+  <div class="wrap idx__hd">
+    <h1 class="idx__title rv">Projects<sup data-count></sup></h1>
+    <div data-plotf></div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap bar__in">
+      <div class="chips" role="group" aria-label="Filter by type" data-chips></div>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="grid" aria-pressed="true">Grid</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom: clamp(80px, 10vw, 160px)">
+    <p class="sr-only" aria-live="polite" data-status></p>
+    <div class="grid" data-grid></div>
+    <div class="list" data-list hidden></div>
+  </div>
+  <div class="peek" data-peek aria-hidden="true"></div>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, ALL = window.PROJECTS;
+  var CATS = [['residential', 'Residential'], ['commercial', 'Commercial'], ['mixed-use', 'Mixed-use'], ['landscape', 'Landscape']];
+  var label = {}; CATS.forEach(function (c) { label[c[0]] = c[1]; });
+  var n = function (c) { return ALL.filter(function (p) { return p.cat === c; }).length; };
+
+  var q = new URLSearchParams(location.search);
+  var state = {
+    types: (q.get('type') || '').split(',').filter(function (t) { return label[t]; }),
+    view: q.get('view') === 'list' ? 'list' : 'grid',
+    plot: parseFloat(q.get('plot')) > 0 ? parseFloat(q.get('plot')) : null   // ?plot=5 → plots near 5 katha (link target for the FAR calculator)
+  };
+  var plotfEl = document.querySelector('[data-plotf]');
+  // "Similar" = within 30% of the size, and at least ±1.5 katha.
+  function nearPlot(p) { var k = F.katha(p.site); if (!k) return false; return Math.abs(k - state.plot) <= Math.max(1.5, state.plot * 0.3); }
+
+  var chipsEl = document.querySelector('[data-chips]'), gridEl = document.querySelector('[data-grid]'), listEl = document.querySelector('[data-list]');
+  var statusEl = document.querySelector('[data-status]');
+  chipsEl.innerHTML = '<button class="chip" type="button" data-t="">All <small>' + ALL.length + '</small></button>' +
+    CATS.map(function (c) { return '<button class="chip" type="button" data-t="' + c[0] + '">' + c[1] + ' <small>' + n(c[0]) + '</small></button>'; }).join('');
+
+  function visible() {
+    return ALL.filter(function (p) {
+      return (!state.types.length || state.types.indexOf(p.cat) > -1) && (!state.plot || nearPlot(p));
+    });
+  }
+  function sync() {
+    var u = new URLSearchParams();
+    if (state.types.length) u.set('type', state.types.join(','));
+    if (state.view === 'list') u.set('view', 'list');
+    if (state.plot) u.set('plot', state.plot);
+    plotfEl.innerHTML = state.plot ? '<span class="plotf">Plots near ' + state.plot + ' katha <button type="button" data-plot-x aria-label="Show all plot sizes">✕</button></span>' : '';
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+    chipsEl.querySelectorAll('.chip').forEach(function (b) {
+      var t = b.getAttribute('data-t');
+      b.setAttribute('aria-pressed', String(t ? state.types.indexOf(t) > -1 : !state.types.length));
+    });
+    document.querySelectorAll('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === state.view)); });
+  }
+
+  // ---- grid: even 4:3 tiles in aligned rows. Each card uses the project's first landscape image,
+  //      so tall tower renders aren't cropped to their middle. ----
+  var cover = function (p) { return p.images.filter(function (x) { return x[1] >= x[2]; })[0] || p.images[0]; };
+  function renderGrid(list) {
+    gridEl.innerHTML = list.length ? list.map(function (p, i) {
+      var im = cover(p);
+      return '<a class="card" href="' + F.url(p) + '" data-vt>' +
+        '<div class="card__in"><div class="card__media rv-img" style="--d:' + ((i % 3) * 0.07) + 's">' +
+        F.img(im, { alt: F.alt(p), sizes: '(max-width: 600px) 100vw, (max-width: 1080px) 50vw, 33vw', cls: 'zoom' }) + '</div>' +
+        '<div class="card__cap"><span class="card__name"><span>' + F.esc(p.name) + '</span></span><span class="card__loc">' + F.esc(p.location || '') + '</span></div></div></a>';
+    }).join('') : '<p class="empty">No projects match these filters. <button type="button" class="link" data-reset>Show all projects</button></p>';
+    F.reveal(gridEl);
+  }
+  gridEl.addEventListener('click', function (e) { if (e.target.closest('[data-reset]')) { state.types = []; state.plot = null; render(); } });
+
+  // ---- list (with cursor-follow preview on desktop) ----
+  function renderList(list) {
+    listEl.innerHTML = '<div class="row list__head" aria-hidden="true"><span>Project</span><span>Location</span><span>Type</span><span>Storeys</span><span>Site</span></div>' +
+      list.map(function (p) {
+        return '<a class="row" href="' + F.url(p) + '" data-i="' + ALL.indexOf(p) + '"><span class="row__name">' + F.esc(p.name) + '</span><span>' + F.esc(p.location || '—') +
+          '</span><span>' + F.esc(label[p.cat]) + '</span><span>' + F.esc(p.storeys || '—') + '</span><span>' + F.esc(p.site || '—') + '</span></a>';
+      }).join('');
+  }
+  var peek = document.querySelector('[data-peek]'), px = 0, py = 0, tx = 0, ty = 0, raf = 0;
+  function loop() { px += (tx - px) * 0.18; py += (ty - py) * 0.18; peek.style.left = px + 'px'; peek.style.top = py + 'px'; raf = Math.abs(tx - px) + Math.abs(ty - py) > 0.5 ? requestAnimationFrame(loop) : 0; }
+  listEl.addEventListener('mousemove', function (e) { tx = e.clientX + 170; ty = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+  listEl.addEventListener('mouseover', function (e) {
+    var r = e.target.closest('a.row'); if (!r) return;
+    var p = ALL[+r.getAttribute('data-i')];
+    if (peek.getAttribute('data-s') !== p.slug) { peek.innerHTML = F.img(p.images[0], { alt: '', sizes: '300px' }).replace(' loading="lazy"', ''); peek.setAttribute('data-s', p.slug); }
+    if (!peek.classList.contains('is-on')) { px = tx; py = ty; }
+    peek.classList.add('is-on');
+  });
+  listEl.addEventListener('mouseleave', function () { peek.classList.remove('is-on'); });
+
+  // ---- render with a short fade between states ----
+  var first = true;
+  function render() {
+    sync();
+    var list = visible();
+    statusEl.textContent = list.length + ' projects shown';
+    document.querySelector('[data-count]').textContent = list.length;
+    var isGrid = state.view === 'grid';
+    var swap = function () {
+      gridEl.hidden = !isGrid; listEl.hidden = isGrid;
+      if (isGrid) renderGrid(list); else renderList(list);
+    };
+    if (first || F.reduce) { first = false; swap(); return; }
+    var cards = gridEl.querySelectorAll('.card');
+    cards.forEach(function (c) { c.classList.add('is-out'); });
+    listEl.style.opacity = '0';
+    setTimeout(function () { swap(); listEl.style.opacity = ''; }, cards.length ? 260 : 120);
+  }
+  listEl.style.transition = 'opacity .3s';
+
+  plotfEl.addEventListener('click', function (e) { if (e.target.closest('[data-plot-x]')) { state.plot = null; render(); } });
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    var t = b.getAttribute('data-t');
+    state.types = t ? [t] : [];
+    render();
+  });
+  document.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { if (state.view !== b.getAttribute('data-view')) { state.view = b.getAttribute('data-view'); render(); } });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

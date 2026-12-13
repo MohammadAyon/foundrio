@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Foundrio</title>
+<meta name="description" content="Foundrio Design & Consultant is a Dhaka practice that designs, develops and engineers buildings, starting with what the plot allows.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="about">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main" class="page-top">
+  <div class="wrap idx__hd">
+    <h1 class="idx__title rv">About</h1>
+    <p class="team__lead rv" style="--d:.06s">Architects and engineers who read the rules before we draw.</p>
+  </div>
+
+  <div class="about-hero rv-img" data-about-img></div>
+
+  <!-- Story (copy from the demo's About page) -->
+  <section class="wrap split" aria-labelledby="story-h">
+    <h2 class="split__h rv" id="story-h">Built to end costly redesigns.</h2>
+    <div class="split__txt">
+      <p class="rv">Foundrio Design &amp; Consultant is a Dhaka practice that designs, develops and engineers buildings. We start every project by working out what the plot allows, so clients never pay for a design that cannot be approved.</p>
+      <p class="rv">Too many owners in Dhaka commission a design, then find out at RAJUK that the plot cannot carry it. The redesign costs months and money, and the owner is caught between architect, engineer and contractor.</p>
+      <p class="rv">We built our practice, and our free FAR calculator, around that problem. The rules come first, then the design, then the approvals and the site work, with one team accountable for all of it.</p>
+      <p class="rv"><a class="link" href="services.html">Our services <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="nums" aria-label="Foundrio in numbers"><div class="wrap nums__in" data-nums></div></section>
+
+  <!-- Promises -->
+  <section class="wrap sec" aria-labelledby="promise-h">
+    <div class="sec__hd"><h2 class="sec__title rv" id="promise-h">Three promises on every project</h2></div>
+    <ol class="steps steps--3">
+      <li class="step rv"><span class="step__n">01</span><h3>Rules first</h3><p>We check FAR, ground coverage and setbacks before any design work, and put the numbers in writing.</p></li>
+      <li class="step rv" style="--d:.06s"><span class="step__n">02</span><h3>Clear fees</h3><p>A fixed quote after the plot check, with payments tied to stages you can see on site.</p></li>
+      <li class="step rv" style="--d:.12s"><span class="step__n">03</span><h3>One accountable team</h3><p>Architects, engineers and site supervisors under one roof, with one person as your contact.</p></li>
+    </ol>
+  </section>
+
+  <!-- Leadership teaser -->
+  <section class="wrap sec" aria-labelledby="people-h">
+    <div class="sec__hd">
+      <h2 class="sec__title rv" id="people-h">The people behind Foundrio</h2>
+      <a class="link rv" href="team.html">Meet the full team <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="leaders" data-leaders></div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="about-cta-h">
+    <div class="wrap cta-band__in">
+      <div>
+        <span class="label rv">Work with us</span>
+        <h2 class="rv" id="about-cta-h" style="--d:.06s">Have a plot, a building or a brief?</h2>
+        <p class="rv" style="--d:.1s">Tell us what you are planning.</p>
+      </div>
+      <div class="cta-band__acts rv" style="--d:.14s">
+        <button class="btn btn--light" type="button" data-enq="design">Start a project <span class="arrow" aria-hidden="true">→</span></button>
+        <a class="btn btn--ghost-light" href="team.html#careers">Careers</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/team.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, ALL = window.PROJECTS, T = window.TEAM || [];
+  var by = {}; ALL.forEach(function (p) { by[p.slug] = p; });
+  var hero = by['wasa-director-quarter'].images.filter(function (i) { return i[0] === 'wasa-director-quarter-05'; })[0] || by['wasa-director-quarter'].images[0];
+  document.querySelector('[data-about-img]').innerHTML = F.img(hero, { alt: F.alt(by['wasa-director-quarter']), sizes: '100vw', eager: true });
+
+  // numbers worked out from the project data (same as the home page)
+  var districts = {}, sizes = [], tallest = 0;
+  ALL.forEach(function (p) {
+    if (p.location) districts[p.location.split(',').pop().trim()] = 1;
+    var k = F.katha(p.site); if (k) sizes.push(k);
+    var m = /G\+0*(\d+)/.exec(p.storeys || ''); if (m) tallest = Math.max(tallest, +m[1] + 1);
+  });
+  var NUMS = (window.SITE.stats || []).concat([
+    { value: ALL.length, label: 'Projects in the portfolio' },
+    { value: Object.keys(districts).length, label: 'Districts' },
+    { value: Math.min.apply(null, sizes) + '–' + Math.max.apply(null, sizes), label: 'Katha, smallest to largest plot' },
+    { value: 3, label: 'Service lines under one roof' }
+  ]);
+  document.querySelector('[data-nums]').innerHTML = NUMS.map(function (n, i) {
+    return '<div class="num rv" style="--d:' + (i * 0.06) + 's"><b>' + F.esc(n.value) + '</b><span>' + F.esc(n.label) + '</span></div>';
+  }).join('');
+
+  // leadership from team.js (placeholder names are flagged on the team page)
+  var ini = function (n) { return n.split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase(); };
+  document.querySelector('[data-leaders]').innerHTML = T.filter(function (t) { return t.dept === 'Leadership'; }).map(function (t, i) {
+    return '<a class="person person--lead person--link rv" href="team.html#' + t.slug + '" style="--d:' + (i * 0.08) + 's">' +
+      '<div class="person__img">' + (t.photo ? '<img src="' + F.esc(t.photo) + '" alt="" loading="lazy">' : '<span class="person__ini" aria-hidden="true">' + ini(t.name) + '</span>') + '</div>' +
+      '<h3 class="person__name">' + F.esc(t.name) + '</h3><p class="person__role">' + F.esc(t.role) + '</p></a>';
+  }).join('');
+  F.reveal();
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,6 @@
-# Publishes the static demo in demo/ to GitHub Pages on every push to main.
+# Publishes to GitHub Pages on every push to main:
+#   redesign/ (photo-first prototype) → the site root   e.g. https://<user>.github.io/foundrio/
+#   demo/     (earlier text-heavy demo) → /demo/         e.g. https://<user>.github.io/foundrio/demo/
 # One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
 # When the Astro site (plan phase 4) replaces the demo, add a build step and point `path` at its output folder.
 name: Deploy site to GitHub Pages
@@ -7,6 +9,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "redesign/**"
       - "demo/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -33,10 +36,18 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload the demo folder
+      - name: Assemble the site (redesign at the root, demo under /demo/)
+        run: |
+          mkdir -p _site/demo
+          cp -R redesign/. _site/
+          cp -R demo/. _site/demo/
+          mv _site/demo/robots.txt _site/robots.txt   # keep the prototype out of search engines
+          rm -f _site/demo/404.html _site/demo/README.md
+
+      - name: Upload the site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: demo
+          path: _site
 
       - name: Deploy
         id: deployment

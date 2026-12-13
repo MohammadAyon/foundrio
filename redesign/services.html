@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — Foundrio</title>
+<meta name="description" content="Design, engineering and joint-venture development by Foundrio Design & Consultant, Dhaka: one team from plot check to handover.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="services">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main" class="page-top">
+  <div class="wrap idx__hd">
+    <h1 class="idx__title rv">Services</h1>
+    <p class="team__lead rv" style="--d:.06s">One team from plot to handover. Choose one service or all three; they are built to work together.</p>
+  </div>
+
+  <div class="bar">
+    <nav class="wrap bar__in" aria-label="Service lines">
+      <div class="chips" data-subnav>
+        <a class="chip" href="#design">Design</a>
+        <a class="chip" href="#engineering">Engineering</a>
+        <a class="chip" href="#developments">Developments</a>
+        <a class="chip" href="#process">How we work</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap" data-lines></div>
+
+  <!-- How we work -->
+  <section class="wrap sec" id="process" aria-labelledby="process-h">
+    <div class="sec__hd"><h2 class="sec__title rv" id="process-h">Four steps, one point of contact</h2></div>
+    <ol class="steps" data-steps></ol>
+  </section>
+
+  <!-- CTA band (UI file: "Know your buildable area before you pay for a design") -->
+  <section class="cta-band" aria-labelledby="svc-cta-h">
+    <div class="wrap cta-band__in">
+      <div>
+        <span class="label rv">Free plot check</span>
+        <h2 class="rv" id="svc-cta-h" style="--d:.06s">Know your buildable area before you pay for a design.</h2>
+        <p class="rv" style="--d:.1s">Enter your plot size, road width and DAP block. The calculator applies the 2025 Building Rules, and an architect checks the result for free.</p>
+      </div>
+      <div class="cta-band__acts rv" style="--d:.14s">
+        <a class="btn btn--light" data-far href="#" target="_blank" rel="noopener">Check my plot <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        <button class="btn btn--ghost-light" type="button" data-enq="far">Talk to an architect</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, ALL = window.PROJECTS;
+  var by = {}; ALL.forEach(function (p) { by[p.slug] = p; });
+  var pick = function (slug, file) { var p = by[slug]; return p.images.filter(function (i) { return i[0] === file; })[0] || p.images[0]; };
+
+  /* Service copy carried over from demo/assets/js/data.js (lines). Foundrio to confirm before launch. */
+  var LINES = [
+    { slug: 'design', title: 'Design', topic: 'design', img: ['khanika', 'khanika-05'],
+      tagline: 'Architecture, interiors and visualisation, built on what your plot allows.',
+      intro: 'Every design starts with a feasibility check against DAP 2022–2035 and the 2025 Building Rules, so the drawings we hand RAJUK are drawings that get approved.',
+      services: [
+        { title: 'Feasibility & FAR assessment', text: 'Area FAR, Road FAR, coverage and setbacks for your exact plot, with a written buildable-area report.', items: ['DAP block and zone check', 'Buildable floor area and storeys', 'Road-widening and surrender compensation'], far: true },
+        { title: 'Architectural design', text: 'Homes, apartment buildings, offices and mixed-use schemes, from concept to construction drawings.', items: ['Concept and massing options', 'RAJUK submission drawings', 'Working and construction drawings'] },
+        { title: 'Interior design', text: 'Layouts, finishes, lighting and joinery for homes, offices, showrooms and hospitality.', items: ['Space planning', 'Material and lighting design', 'Site coordination'] },
+        { title: '3D visualisation', text: 'Photoreal renders, walkthroughs and construction-sequence animations for sales and approvals.', items: ['Exterior and interior renders', 'Walkthrough video', 'Construction sequence'] },
+        { title: 'RAJUK approvals', text: 'Land-use clearance, drawing submission and follow-up until the permit is issued.', items: ['Land-use clearance', 'Building permit file', 'Follow-up and corrections'] }
+      ] },
+    { slug: 'engineering', title: 'Engineering', topic: 'design', img: ['nijhum-polli-resort', 'nijhum-polli-resort-08'],
+      tagline: 'Structural, MEP, geotechnical and transport engineering.',
+      intro: 'Our engineers design the structure and services of every Foundrio building, and take on stand-alone studies such as soil investigation and traffic impact assessment.',
+      services: [
+        { title: 'Structural design', text: 'Reinforced-concrete and steel structures designed to BNBC 2020.', items: ['Structural analysis and design', 'Foundation design', 'Retrofit assessment'] },
+        { title: 'MEP design', text: 'Electrical, plumbing, fire and HVAC systems coordinated with the architecture.', items: ['Electrical and lighting', 'Plumbing and drainage', 'Fire safety and HVAC'] },
+        { title: 'Geotechnical investigation', text: 'Soil tests and reports that set the foundation design.', items: ['Bore logs and SPT', 'Laboratory tests', 'Foundation recommendations'] },
+        { title: 'Environment & transportation', text: 'Environmental and traffic impact assessments for approvals.', items: ['Traffic impact assessment (TIA)', 'Environmental assessment', 'Approval support'] }
+      ] },
+    { slug: 'developments', title: 'Developments', topic: 'land', img: ['agargaon-taltola', 'agargaon-taltola-02'],
+      tagline: 'Joint-venture development with landowners, from agreement to handover.',
+      intro: 'Landowners keep their land and receive finished apartments. We handle design, approvals, construction and sales.',
+      services: [
+        { title: 'Landowner joint venture', text: 'Share ratios based on the buildable area your land actually allows.', items: ['Land assessment', 'Share-ratio proposal', 'Registered agreement'] },
+        { title: 'Project management', text: 'One accountable team for budget, programme and contractors.', items: ['Cost plan and schedule', 'Contractor procurement', 'Monthly progress reports'] },
+        { title: 'Construction', text: 'Structure, finishing and MEP installation under our own site engineers.', items: ['Site supervision', 'Quality checks', 'Safety management'] },
+        { title: 'Sales & handover', text: 'Brochures, buyer visits, documentation and a clean handover.', items: ['Brochures and floor plans', 'Buyer documentation', 'Handover inspection'] }
+      ] }
+  ];
+  var STEPS = [
+    ['Plot check', 'Share your plot size, road width and location. We confirm the FAR, coverage and setbacks that apply.'],
+    ['Design', 'Concept options that use the full permitted area, developed with you into approval drawings.'],
+    ['Approvals', 'We submit to RAJUK and follow up until the building permit is issued.'],
+    ['Build & handover', 'Structural and MEP drawings, site supervision and a final inspection before handover.']
+  ];
+
+  document.querySelector('[data-lines]').innerHTML = LINES.map(function (l, i) {
+    return '<section class="line' + (i % 2 ? ' line--flip' : '') + '" id="' + l.slug + '" aria-labelledby="' + l.slug + '-h">' +
+      '<div class="line__img rv-img">' + F.img(pick(l.img[0], l.img[1]), { alt: '', sizes: '(max-width: 860px) 100vw, 45vw' }) + '</div>' +
+      '<div class="line__txt">' +
+        '<p class="label rv">0' + (i + 1) + ' · ' + l.title + '</p>' +
+        '<h2 class="line__title rv" id="' + l.slug + '-h">' + l.tagline + '</h2>' +
+        '<p class="line__intro rv">' + l.intro + '</p>' +
+        '<div class="svc-list">' + l.services.map(function (s) {
+          return '<div class="svc-row rv"><h3>' + s.title + '</h3><p>' + s.text + '</p>' +
+            '<ul>' + s.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+            (s.far ? '<a class="link" href="' + F.farLink({ from: 'services' }) + '" target="_blank" rel="noopener">Try the free FAR calculator <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>' : '') + '</div>';
+        }).join('') + '</div>' +
+        '<div class="line__acts rv">' +
+          '<button class="btn btn--ink" type="button" data-enq="' + l.topic + '">' + (l.slug === 'developments' ? 'Develop my land' : 'Talk to us about ' + l.title.toLowerCase()) + ' <span class="arrow" aria-hidden="true">→</span></button>' +
+          '<a class="link" href="projects.html">See all ' + ALL.length + ' projects <span class="arrow" aria-hidden="true">→</span></a>' +
+        '</div>' +
+      '</div></section>';
+  }).join('');
+
+  document.querySelector('[data-steps]').innerHTML = STEPS.map(function (s, i) {
+    return '<li class="step rv" style="--d:' + (i * 0.06) + 's"><span class="step__n">0' + (i + 1) + '</span><h3>' + s[0] + '</h3><p>' + s[1] + '</p></li>';
+  }).join('');
+  document.querySelector('[data-far]').href = F.farLink({ from: 'services-band' });
+
+  // mark the chip of the section in view
+  var chips = document.querySelectorAll('[data-subnav] .chip');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        chips.forEach(function (c) { c.setAttribute('aria-current', String(c.getAttribute('href') === '#' + en.target.id)); });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('.line, #process').forEach(function (s) { io.observe(s); });
+  }
+  F.reveal();
+  // arriving with services.html#engineering: the sections are built by script, so jump once they exist
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(function () { t.scrollIntoView(); }, 50); }
+})();
+</script>
+</body>
+</html>

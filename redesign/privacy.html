@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Foundrio</title>
+<meta name="description" content="How Foundrio Design & Consultant handles the details you share through this website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="privacy">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main" class="page-top">
+  <div class="wrap idx__hd">
+    <h1 class="idx__title rv">Privacy</h1>
+  </div>
+
+  <article class="wrap doc">
+    <p class="doc__meta">Last updated <time datetime="2026-12-13">13 December 2026</time></p>
+    <p class="todo-note" style="margin:20px 0 0">Draft. It describes what this prototype does today. Have it reviewed by a lawyer against Bangladesh's data-protection rules, and update it when the site gets a server, before launch.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>This site sets no cookies and runs no analytics or advertising trackers. (The optional map on the contact page is from Google; see below.)</li>
+      <li>We only receive your details when you choose to send them to us, by WhatsApp, email or phone.</li>
+      <li>We use them to answer your enquiry. We don't sell them or share them for marketing.</li>
+    </ul>
+
+    <h2>What we receive when you contact us</h2>
+    <p>The enquiry form puts what you type (your name, phone number, plot location, plot size, road width, message, and the project page you were on) into a WhatsApp message or an email. Nothing is sent until you press send in WhatsApp or your email app. From then on, the message is also handled by WhatsApp (Meta) or your email provider under their own policies.</p>
+
+    <h2>What stays on your device</h2>
+    <p>To connect an enquiry with how you found us, this site keeps a few small records in your browser's local storage. They are not cookies and are not sent anywhere by this site.</p>
+    <table>
+      <thead><tr><th>Name</th><th>What it holds</th></tr></thead>
+      <tbody>
+        <tr><td><code>fdr_src</code></td><td>How you first arrived: campaign tags in the link (for example <code>utm_source</code>), the referring website's domain and the first page you opened.</td></tr>
+        <tr><td><code>fdr_seen</code></td><td>The last few project pages you opened.</td></tr>
+        <tr><td><code>fdr_leads</code></td><td>A copy of enquiries sent from this device.</td></tr>
+      </tbody>
+    </table>
+    <p><button class="btn btn--line btn--sm" type="button" data-clear>Clear this data from this device</button> <span class="doc__meta" data-clear-msg role="status"></span></p>
+
+    <h2>Other services this site uses</h2>
+    <ul>
+      <li><b>Google Fonts</b> and <b>jsDelivr</b> serve the typefaces and the smooth-scrolling script. Like any website, they see your IP address when your browser downloads these files.</li>
+      <li><b>Google Maps</b> loads on the contact page only when you press "Show map". Google then receives your IP address and may set its own cookies.</li>
+      <li>The <b>FAR calculator</b> is a separate Foundrio service at far-calculator.foundrio-bd.com. It counts visits and keeps any enquiry you send from it.</li>
+    </ul>
+
+    <h2>How we use your details</h2>
+    <p>To reply to you, prepare a feasibility or FAR review you asked for, and follow up on that enquiry. We only send you news or offers if you ask us to.</p>
+
+    <h2>How long we keep them</h2>
+    <p>We keep enquiry details while we are discussing or working on your project, and delete them on request.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask to see, correct or delete the details we hold about you. Email <a data-mail href="#"></a> or call <a data-tel href="#"></a>.</p>
+  </article>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var S = window.SITE;
+  var m = document.querySelector('[data-mail]'); m.href = 'mailto:' + S.email; m.textContent = S.email;
+  var t = document.querySelector('[data-tel]'); t.href = 'tel:' + S.phoneHref; t.textContent = S.phone;
+  document.querySelector('[data-clear]').addEventListener('click', function () {
+    var n = 0;
+    ['fdr_src', 'fdr_seen', 'fdr_leads'].forEach(function (k) { try { if (localStorage.getItem(k) != null) n++; localStorage.removeItem(k); } catch (e) { /* storage blocked */ } });
+    document.querySelector('[data-clear-msg]').textContent = n ? 'Done. The data on this device has been removed.' : 'There was nothing stored on this device.';
+  });
+  window.F.reveal();
+})();
+</script>
+</body>
+</html>

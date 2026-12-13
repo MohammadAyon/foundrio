@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Foundrio</title>
+<meta name="description" content="Call, WhatsApp, email or visit Foundrio Design & Consultant in Banani, Dhaka. Tell us about your plot.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="contact">
+<script src="assets/js/loader.js"></script>
+<div data-header></div>
+
+<main id="main" class="page-top">
+  <div class="wrap idx__hd">
+    <h1 class="idx__title rv">Contact</h1>
+    <p class="team__lead rv" style="--d:.06s">Let's talk about your plot. Tell us where it is and what you want to build; an architect will get back to you.</p>
+  </div>
+
+  <div class="wrap contact">
+    <!-- Ways to reach us (filled from SITE in site.js) -->
+    <div class="ways" data-ways></div>
+
+    <!-- The form, inline (same form and lead record as the "Start a project" dialog) -->
+    <section class="form-card" aria-labelledby="form-h">
+      <h2 class="form-card__h" id="form-h">Send an enquiry</h2>
+      <div data-enq-inline data-topic="design"></div>
+    </section>
+  </div>
+
+  <!-- Map: loads from Google only when asked (no third-party requests before that) -->
+  <section class="wrap map-sec" aria-labelledby="map-h">
+    <h2 class="label" id="map-h">Office</h2>
+    <div class="map" data-map>
+      <div class="map__ph">
+        <p class="map__addr" data-addr></p>
+        <div class="map__acts">
+          <button class="btn btn--ink" type="button" data-map-load>Show map</button>
+          <a class="btn btn--line" data-map-link href="#" target="_blank" rel="noopener">Open in Google Maps <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        <p class="doc__meta">The map is loaded from Google when you press "Show map".</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, S = window.SITE;
+  var WAYS = [
+    ['Call', '<a href="tel:' + S.phoneHref + '">' + F.esc(S.phone) + '</a>'],
+    ['WhatsApp', '<a href="https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent('Hello Foundrio, I have a question about a plot.') + '" target="_blank" rel="noopener">Message us on WhatsApp ↗</a>'],
+    ['Email', '<a href="mailto:' + S.email + '">' + F.esc(S.email) + '</a>'],
+    ['Visit', '<a href="' + S.mapUrl + '" target="_blank" rel="noopener">' + F.esc(S.address) + ' ↗</a>'],
+    ['Free tool', '<a href="' + F.farLink({ from: 'contact' }) + '" target="_blank" rel="noopener">Check your plot with the FAR calculator ↗</a>'],
+    ['Follow', '<a href="' + S.facebook + '" target="_blank" rel="noopener">Facebook ↗</a>'],
+    ['Careers', '<a href="team.html#careers">Send your CV</a>']
+  ];
+  document.querySelector('[data-ways]').innerHTML = WAYS.map(function (w, i) {
+    return '<div class="way rv" style="--d:' + (i * 0.04) + 's"><span class="label">' + w[0] + '</span>' + w[1] + '</div>';
+  }).join('');
+
+  document.querySelector('[data-addr]').textContent = S.address;
+  document.querySelector('[data-map-link]').href = S.mapUrl;
+  document.querySelector('[data-map-load]').addEventListener('click', function () {
+    var q = encodeURIComponent(S.address + ', Bangladesh');
+    document.querySelector('[data-map]').innerHTML = '<iframe title="Map of the Foundrio office, ' + F.esc(S.address) + '" src="https://www.google.com/maps?q=' + q + '&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+  });
+  F.reveal();
+})();
+</script>
+</body>
+</html>

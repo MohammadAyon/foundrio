@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads — Foundrio staff</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<!-- Production: /admin/leads behind Cloudflare Access, reading the leads table on the server.
+     Prototype: reads and writes this browser's localStorage key "fdr_leads", filled by the enquiry form in site.js. -->
+<body data-page="admin">
+<div data-header></div>
+
+<main id="main" class="page-top adm">
+  <div class="wrap">
+    <div class="adm__hd">
+      <div><p class="label">Staff</p><h1>Leads</h1></div>
+      <p class="doc__meta" data-updated></p>
+    </div>
+    <p class="adm__banner"><b>Prototype.</b> This dashboard reads the enquiries sent from <em>this browser</em> (the "Start a project" form on any page). It works fully here: change status, add notes, filter, export. For real use, the form needs to send to a server and this page needs a staff login (plan: Cloudflare Access).</p>
+
+    <div class="kpis" data-kpis></div>
+
+    <div class="adm__tools">
+      <label class="fld fld--grow"><span>Search</span><input type="search" data-q placeholder="Name, phone, location, message…"></label>
+      <label class="fld"><span>Need</span><select data-f-topic><option value="">All</option></select></label>
+      <label class="fld"><span>Status</span><select data-f-status><option value="">All</option></select></label>
+      <label class="fld"><span>Source</span><select data-f-source><option value="">All</option></select></label>
+      <div class="adm__acts">
+        <button class="btn btn--ink btn--sm" type="button" data-csv>Export CSV</button>
+        <button class="btn btn--line btn--sm" type="button" data-sample>Add test lead</button>
+        <button class="btn btn--line btn--sm btn--danger" type="button" data-wipe>Delete all</button>
+      </div>
+    </div>
+    <p class="adm__count" aria-live="polite" data-count></p>
+    <div class="tbl-wrap" data-tbl></div>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+(function () {
+  'use strict';
+  var F = window.F, esc = F.esc, store = F.store, KEY = 'fdr_leads';
+  var TOPICS = { design: 'Design a building', land: 'Develop my land', far: 'Check my FAR result', other: 'Something else' };
+  var STATUS = [['new', 'New'], ['contacted', 'Contacted'], ['meeting', 'Meeting booked'], ['proposal', 'Proposal sent'], ['won', 'Won'], ['lost', 'Lost']];
+  var byProject = {}; (window.PROJECTS || []).forEach(function (p) { byProject[p.slug] = p; });
+  var state = { q: '', topic: '', status: '', source: '', asc: false };
+
+  var $ = function (s) { return document.querySelector(s); };
+  var load = function () { return store.get(KEY, []); };
+  var save = function (all) { store.set(KEY, all); };
+  var when = function (t) { return new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); };
+  var digits = function (ph) { var d = String(ph || '').replace(/[^\d+]/g, ''); if (/^01\d{9}$/.test(d)) d = '+88' + d; return d; };
+  var waNum = function (ph) { return digits(ph).replace(/^\+/, '').replace(/^00/, ''); };
+
+  // ---- filters ----
+  function fillSelect(sel, pairs) { $(sel).insertAdjacentHTML('beforeend', pairs.map(function (p) { return '<option value="' + esc(p[0]) + '">' + esc(p[1]) + '</option>'; }).join('')); }
+  fillSelect('[data-f-topic]', Object.keys(TOPICS).map(function (k) { return [k, TOPICS[k]]; }));
+  fillSelect('[data-f-status]', STATUS);
+  function refreshSources(all) {
+    var cur = $('[data-f-source]').value, seen = {};
+    all.forEach(function (l) { seen[l.source || 'direct'] = 1; });
+    $('[data-f-source]').innerHTML = '<option value="">All</option>' + Object.keys(seen).sort().map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('');
+  }
+  function filtered(all) {
+    var q = state.q.toLowerCase();
+    return all.filter(function (l) {
+      if (state.topic && l.topic !== state.topic) return false;
+      if (state.status && (l.status || 'new') !== state.status) return false;
+      if (state.source && (l.source || 'direct') !== state.source) return false;
+      if (q && [l.name, l.phone, l.loc, l.msg, l.project, l.notes].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) { return state.asc ? a.t - b.t : b.t - a.t; });
+  }
+
+  // ---- render ----
+  function render() {
+    var all = load();
+    refreshSources(all);
+    var week = Date.now() - 7 * 864e5;
+    var wa = all.filter(function (l) { return l.via === 'whatsapp'; }).length;
+    var K = [
+      [all.length, 'Leads in total'],
+      [all.filter(function (l) { return (l.status || 'new') === 'new'; }).length, 'New, not contacted yet'],
+      [all.filter(function (l) { return l.t >= week; }).length, 'In the last 7 days'],
+      [all.filter(function (l) { return l.topic === 'land'; }).length, 'Landowners (joint venture)'],
+      [all.length ? Math.round(wa / all.length * 100) + '%' : '–', 'Sent on WhatsApp']
+    ];
+    $('[data-kpis]').innerHTML = K.map(function (k) { return '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>'; }).join('');
+
+    var list = filtered(all);
+    $('[data-count]').textContent = list.length === all.length ? all.length + ' leads' : list.length + ' of ' + all.length + ' leads match';
+    $('[data-updated]').textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+    if (!all.length) {
+      $('[data-tbl]').innerHTML = '<div class="adm__empty"><b>No leads yet</b>Open any page, press "Start a project", fill in the form and send it. It appears here. Or press "Add test lead".</div>';
+      return;
+    }
+    if (!list.length) { $('[data-tbl]').innerHTML = '<div class="adm__empty"><b>Nothing matches</b>Clear the search or filters.</div>'; return; }
+
+    $('[data-tbl]').innerHTML = '<table class="tbl"><thead><tr>' +
+      '<th><button type="button" data-sort aria-label="Sort by date">Received ' + (state.asc ? '↑' : '↓') + '</button></th><th>Contact</th><th>Need</th><th>Plot</th><th>Source</th><th>Message</th><th>Status</th><th>Notes</th><th><span class="sr-only">Delete</span></th>' +
+      '</tr></thead><tbody>' + list.map(function (l) {
+        var st = l.status || 'new';
+        var seen = (l.seen || []).map(function (s) { return byProject[s] ? byProject[s].name : s; }).slice(0, 4).join(', ');
+        var plot = [l.loc, l.size && l.size + ' katha', l.road && l.road + ' ft road'].filter(Boolean).join(' · ');
+        return '<tr data-id="' + esc(l.id) + '">' +
+          '<td data-l="Received">' + esc(when(l.t)) + '<small>' + (l.via === 'email' ? 'by email' : 'on WhatsApp') + (l.test ? ' · test' : '') + '</small></td>' +
+          '<td data-l="Contact"><b>' + esc(l.name) + '</b><small><a href="tel:' + esc(digits(l.phone)) + '">' + esc(l.phone) + '</a> · <a href="https://wa.me/' + esc(waNum(l.phone)) + '" target="_blank" rel="noopener">WhatsApp</a></small></td>' +
+          '<td data-l="Need"><span class="tag tag--' + esc(l.topic) + '">' + esc(TOPICS[l.topic] || l.topicLabel || l.topic) + '</span>' +
+            (l.project ? '<small>From: ' + esc(l.project) + '</small>' : '') + (seen ? '<small>Viewed: ' + esc(seen) + '</small>' : '') + '</td>' +
+          '<td data-l="Plot">' + (plot ? esc(plot) : '<small>–</small>') + '</td>' +
+          '<td data-l="Source">' + esc(l.source || 'direct') + (l.medium || l.campaign ? '<small>' + esc([l.medium, l.campaign].filter(Boolean).join(' / ')) + '</small>' : '') + (l.landing ? '<small>First page: ' + esc(l.landing) + '</small>' : '') + '</td>' +
+          '<td data-l="Message">' + (l.msg ? esc(l.msg) : '<small>–</small>') + '</td>' +
+          '<td data-l="Status"><select class="st-' + esc(st) + '" data-status aria-label="Status for ' + esc(l.name) + '">' + STATUS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === st ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select></td>' +
+          '<td data-l="Notes"><textarea data-notes rows="2" aria-label="Notes for ' + esc(l.name) + '" placeholder="Add a note">' + esc(l.notes || '') + '</textarea></td>' +
+          '<td><button class="icon-btn" type="button" data-del aria-label="Delete lead from ' + esc(l.name) + '">✕</button></td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  // ---- edits ----
+  function update(id, fn) { var all = load(); all.forEach(function (l) { if (l.id === id) fn(l); }); save(all); }
+  var tbl = $('[data-tbl]');
+  tbl.addEventListener('change', function (e) {
+    var tr = e.target.closest('tr[data-id]'); if (!tr) return;
+    if (e.target.matches('[data-status]')) { update(tr.getAttribute('data-id'), function (l) { l.status = e.target.value; l.updated = Date.now(); }); render(); }
+  });
+  tbl.addEventListener('focusout', function (e) {
+    var tr = e.target.closest('tr[data-id]'); if (!tr || !e.target.matches('[data-notes]')) return;
+    update(tr.getAttribute('data-id'), function (l) { if (l.notes !== e.target.value) { l.notes = e.target.value; l.updated = Date.now(); } });
+  });
+  tbl.addEventListener('click', function (e) {
+    if (e.target.closest('[data-sort]')) { state.asc = !state.asc; render(); return; }
+    var del = e.target.closest('[data-del]'); if (!del) return;
+    var id = del.closest('tr').getAttribute('data-id');
+    if (!confirm('Delete this lead? This cannot be undone.')) return;
+    save(load().filter(function (l) { return l.id !== id; })); render();
+  });
+  $('[data-q]').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+  $('[data-f-topic]').addEventListener('change', function (e) { state.topic = e.target.value; render(); });
+  $('[data-f-status]').addEventListener('change', function (e) { state.status = e.target.value; render(); });
+  $('[data-f-source]').addEventListener('change', function (e) { state.source = e.target.value; render(); });
+
+  // ---- export (the filtered list). Cells starting with = + - @ are prefixed so spreadsheets don't run them as formulas. ----
+  $('[data-csv]').addEventListener('click', function () {
+    var cols = [['t', 'Received'], ['name', 'Name'], ['phone', 'Phone'], ['topicLabel', 'Need'], ['loc', 'Location'], ['size', 'Plot (katha)'], ['road', 'Road (ft)'], ['msg', 'Message'],
+      ['project', 'From project'], ['seen', 'Projects viewed'], ['via', 'Sent by'], ['source', 'Source'], ['medium', 'Medium'], ['campaign', 'Campaign'], ['landing', 'First page'], ['status', 'Status'], ['notes', 'Notes']];
+    var cell = function (l, c) {
+      var v = c === 't' ? new Date(l.t).toISOString() : c === 'seen' ? (l.seen || []).join(' | ') : c === 'topicLabel' ? (TOPICS[l.topic] || l.topicLabel) : l[c];
+      v = v == null ? '' : String(v);
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    };
+    var rows = filtered(load());
+    var csv = '﻿' + [cols.map(function (c) { return c[1]; }).join(',')].concat(rows.map(function (l) { return cols.map(function (c) { return cell(l, c[0]); }).join(','); })).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'foundrio-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  // ---- test data + wipe ----
+  $('[data-sample]').addEventListener('click', function () {
+    var all = load();
+    all.unshift({ id: 'T' + Date.now().toString(36), t: Date.now(), test: true, topic: 'land', topicLabel: TOPICS.land, name: 'Test lead', phone: '01700000000',
+      loc: 'Aftabnagar, Dhaka', size: '5', road: '30', msg: 'Test entry from the dashboard.', project: '', via: 'whatsapp', page: 'admin-leads.html',
+      source: 'test', medium: '', campaign: '', landing: 'admin-leads.html', seen: [], status: 'new', notes: '' });
+    save(all); render();
+  });
+  $('[data-wipe]').addEventListener('click', function () {
+    if (!load().length) return;
+    if (!confirm('Delete every lead stored in this browser? Export a CSV first if you need them.')) return;
+    save([]); render();
+  });
+
+  // another tab sent an enquiry → refresh
+  window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
+  render();
+})();
+</script>
+</body>
+</html>
